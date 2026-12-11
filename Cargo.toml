@@ -1,0 +1,29 @@
+[package]
+name = "sidetrolley"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ctor = "0"
+dtor = "0"
+hat = { git = "https://github.com/EpsteinIslandGaming/libhat-rs.git", package = "libhat" }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows = {
+    version = "0",
+    features = [
+        "Foundation",
+        "Win32_System_Console",
+        "Win32_Storage_FileSystem",
+        "Win32_System_IO",
+        "Win32_Security",
+        "Win32_UI_WindowsAndMessaging",
+        "Win32_System_Memory",
+        "Win32_System_LibraryLoader",
+    ]
+}
